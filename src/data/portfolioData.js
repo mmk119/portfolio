@@ -7,6 +7,8 @@ export const personalInfo = {
     "I'm a backend engineer and a CS graduate of AUB. I build REST APIs in Node.js, Express, TypeScript, and lately PHP and Laravel, secured with JWT and role based access control, and I work in Python for data and ML. In 2026 I reviewed the security of a live platform, rebuilt its authentication, and built the backend for an AI copilot. I'm now leading a team of three on a full stack platform.",
   location: "Lebanon",
   email: "mohammad15kassem@gmail.com",
+  // Web3Forms access key. It is public by design, it can only send mail to me.
+  contactFormKey: "1ba67eaa-7274-4998-ad6c-817077c70cf9",
   github: "https://github.com/mmk119",
   linkedin: "https://www.linkedin.com/in/mohammad---kassem/",
   resume: null,

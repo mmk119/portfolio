@@ -2,9 +2,28 @@ import { useState } from 'react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { personalInfo } from '../../data/portfolioData';
 
+const emptyForm = { name: '', email: '', message: '' };
+
+// Web3Forms emails the message to me, so the site needs no backend of its own
+async function sendMessage(formElement) {
+  // a plain form post saves the extra permission request (CORS preflight) that JSON would need
+  const body = new FormData(formElement);
+  body.append('access_key', personalInfo.contactFormKey);
+  body.append('subject', `Portfolio contact from ${body.get('name')}`);
+  body.append('from_name', 'Portfolio contact form');
+
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body,
+    signal: AbortSignal.timeout(15000),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.success) throw new Error('Message was not accepted');
+}
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+  const [status, setStatus] = useState('idle'); // idle, sending, sent or failed
   const [copied, setCopied] = useState(false);
   const ref = useScrollReveal();
 
@@ -12,12 +31,18 @@ export default function Contact() {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
-    const body = encodeURIComponent(`Hi Mohammad,\n\n${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    if (status === 'sending') return;
+    setStatus('sending');
+    setCopied(false);
+    try {
+      await sendMessage(e.target);
+      setStatus('sent');
+    } catch {
+      // the form keeps its text, so nothing has to be typed again
+      setStatus('failed');
+    }
   };
 
   const copyEmail = async () => {
@@ -29,9 +54,9 @@ export default function Contact() {
     }
   };
 
-  const backToForm = () => {
-    setSent(false);
-    setCopied(false);
+  const writeAnother = () => {
+    setForm(emptyForm);
+    setStatus('idle');
   };
 
   const contactLinks = [
@@ -108,18 +133,13 @@ export default function Contact() {
           </div>
 
           <div className="card p-5">
-            {sent ? (
-              <div className="text-center py-8">
-                <div className="text-4xl mb-4">✉️</div>
-                <h3 className="text-text font-semibold text-lg mb-2">Opening your email app...</h3>
-                <p className="text-base text-muted">You can send the message from there. If nothing opened, write to me at</p>
-                <p className="text-base text-text font-semibold mt-1 mb-5 break-words select-all">{personalInfo.email}</p>
-                <div className="flex flex-wrap gap-3 justify-center">
-                  <button type="button" onClick={copyEmail} className="btn-primary">
-                    <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
-                  </button>
-                  <button type="button" onClick={backToForm} className="btn-outline">Back to the form</button>
-                </div>
+            {status === 'sent' ? (
+              <div className="text-center py-8" role="status">
+                <div className="text-4xl mb-4" aria-hidden="true">✉️</div>
+                <h3 className="text-text font-semibold text-lg mb-2">Message sent</h3>
+                <p className="text-base text-muted">Thanks for writing. I'll reply to</p>
+                <p className="text-base text-text font-semibold mt-1 mb-5 break-words">{form.email}</p>
+                <button type="button" onClick={writeAnother} className="btn-outline">Send another message</button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -162,8 +182,24 @@ export default function Contact() {
                     className="w-full bg-bg border border-border/30 rounded-lg px-4 py-2.5 text-sm text-text placeholder-muted/60 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all resize-none"
                   />
                 </div>
-                <button type="submit" className="btn-primary w-full justify-center">
-                  Send message
+                {/* hidden from people, bots tend to tick it and get rejected */}
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
+                {status === 'failed' && (
+                  <div role="alert" className="rounded-lg border border-accent/30 bg-accent/5 p-4 text-sm text-muted">
+                    <p>
+                      <span className="text-text font-semibold">Your message didn't go through.</span>{' '}
+                      Please try again, or write to me at{' '}
+                      <a href={`mailto:${personalInfo.email}`} className="text-accent font-semibold break-words">{personalInfo.email}</a>
+                    </p>
+                    <button type="button" onClick={copyEmail} className="mt-2 text-xs font-mono text-accent hover:text-accent-light transition-colors">
+                      <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+                    </button>
+                  </div>
+                )}
+
+                <button type="submit" aria-disabled={status === 'sending'} className="btn-primary w-full justify-center aria-disabled:opacity-60">
+                  {status === 'sending' ? 'Sending...' : 'Send message'}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/>
                   </svg>
