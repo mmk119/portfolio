@@ -1,6 +1,8 @@
 # Mohammad Kassem - Personal Portfolio
 
-A professional personal portfolio website built with React to showcase my background, skills, projects, and professional value as a full stack engineer.
+A professional personal portfolio website built with React with my background, skills, projects and certifications as a backend software engineer.
+
+**Live site:** https://mmk119.github.io/portfolio/
 
 ## Technologies Used
 
@@ -13,7 +15,7 @@ A professional personal portfolio website built with React to showcase my backgr
 ## Features
 
 - Responsive design (desktop, tablet, mobile)
-- Component-based architecture
+- One component per section, with the content in a single data file
 - Scroll reveal animations
 - Interactive 3D card hover effects
 - Typewriter role animation in the hero section
@@ -28,6 +30,7 @@ src/
 │   ├── Header.jsx
 │   ├── Footer.jsx
 │   ├── ProjectCard.jsx
+│   ├── Particles.jsx
 │   └── sections/
 │       ├── Hero.jsx
 │       ├── About.jsx
@@ -35,11 +38,13 @@ src/
 │       ├── Technologies.jsx
 │       ├── Skills.jsx
 │       ├── Projects.jsx
+│       ├── Certifications.jsx
 │       ├── HireMe.jsx
 │       └── Contact.jsx
 ├── data/
 │   └── portfolioData.js
 ├── hooks/
+│   ├── useReducedMotion.js
 │   └── useScrollReveal.js
 ├── pages/
 │   └── Home.jsx
@@ -67,7 +72,7 @@ src/
    npm run dev
    ```
 
-4. Open your browser and navigate to `http://localhost:5173`
+4. Open your browser and navigate to `http://localhost:5173/portfolio/`
 
 ## Build for Production
 
