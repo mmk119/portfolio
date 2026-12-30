@@ -5,6 +5,7 @@ import { personalInfo } from '../../data/portfolioData';
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
   const ref = useScrollReveal();
 
   const handleChange = (e) => {
@@ -19,10 +20,24 @@ export default function Contact() {
     setSent(true);
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const backToForm = () => {
+    setSent(false);
+    setCopied(false);
+  };
+
   const contactLinks = [
     {
       label: 'GitHub',
-      value: 'Mohammad Kassem',
+      value: 'mmk119',
       href: personalInfo.github,
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -32,7 +47,7 @@ export default function Contact() {
     },
     {
       label: 'LinkedIn',
-      value: 'mohammad-kassem',
+      value: 'mohammad---kassem',
       href: personalInfo.linkedin,
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -45,7 +60,7 @@ export default function Contact() {
       value: personalInfo.email,
       href: `mailto:${personalInfo.email}`,
       icon: (
-        <img src={import.meta.env.BASE_URL + "images/email.png"} alt="Email" width="20" height="20" />
+        <img src={import.meta.env.BASE_URL + "images/email.png"} alt="" width="20" height="20" />
       ),
     },
   ];
@@ -96,15 +111,23 @@ export default function Contact() {
             {sent ? (
               <div className="text-center py-8">
                 <div className="text-4xl mb-4">✉️</div>
-                <h3 className="text-text font-semibold text-lg mb-2">Opening your email client...</h3>
-                <p className="text-base text-muted">Feel free to send the message from there.</p>
+                <h3 className="text-text font-semibold text-lg mb-2">Opening your email app...</h3>
+                <p className="text-base text-muted">You can send the message from there. If nothing opened, write to me at</p>
+                <p className="text-base text-text font-semibold mt-1 mb-5 break-words select-all">{personalInfo.email}</p>
+                <div className="flex flex-wrap gap-3 justify-center">
+                  <button type="button" onClick={copyEmail} className="btn-primary">
+                    <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+                  </button>
+                  <button type="button" onClick={backToForm} className="btn-outline">Back to the form</button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-muted mb-1.5">Your name</label>
+                  <label htmlFor="contact-name" className="block text-xs font-mono text-muted mb-1.5">Your name</label>
                   <input
                     type="text"
+                    id="contact-name"
                     name="name"
                     required
                     value={form.name}
@@ -114,9 +137,10 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-muted mb-1.5">Email address</label>
+                  <label htmlFor="contact-email" className="block text-xs font-mono text-muted mb-1.5">Email address</label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
                     required
                     value={form.email}
@@ -126,8 +150,9 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-muted mb-1.5">Message</label>
+                  <label htmlFor="contact-message" className="block text-xs font-mono text-muted mb-1.5">Message</label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     required
                     rows={4}

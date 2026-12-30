@@ -3,9 +3,11 @@ import { useState, useEffect, useRef } from 'react';
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Technologies', href: '#technologies' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Certifications', href: '#certifications' },
+  { label: 'Why Me', href: '#hire' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -51,15 +53,10 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const scrollTo = (href) => {
-    const el = document.getElementById(href.replace('#', ''));
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0f172a80] backdrop-blur-[15px] border-b border-border/30 shadow-sm">
       <div className="w-full px-4 md:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between">
-        <div className="inline-block text-center leading-none group cursor-default select-none">
+        <a href="#hero" aria-label="Back to top" className="inline-block text-center leading-none group select-none">
           <span
             className="block text-gradient transition-transform duration-300 group-hover:scale-110"
             style={{ fontFamily: "'Sacramento', cursive", fontSize: '46px', letterSpacing: '3px' }}
@@ -82,27 +79,27 @@ export default function Header() {
               </linearGradient>
             </defs>
           </svg>
-        </div>
+        </a>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
           {navLinks.map(link => (
-            <button
+            <a
               key={link.href}
-              onClick={() => scrollTo(link.href)}
-              className={`text-base font-medium transition-colors duration-200 bg-transparent border-none cursor-pointer ${
+              href={link.href}
+              className={`text-sm xl:text-base font-medium transition-colors duration-200 ${
                 activeSection === link.href.replace('#', '')
                   ? 'text-accent'
                   : 'text-text hover:text-accent'
               }`}
             >
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
         <button
           ref={buttonRef}
-          className="md:hidden p-2 -mr-2 text-muted hover:text-text transition-colors"
+          className="lg:hidden p-2 -mr-2 text-muted hover:text-text transition-colors"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -117,26 +114,24 @@ export default function Header() {
 
       <div
         ref={menuRef}
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-          menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        className={`lg:hidden overflow-y-auto transition-all duration-300 ease-in-out ${
+          menuOpen ? 'max-h-[calc(100vh-5rem)] opacity-100' : 'max-h-0 opacity-0 invisible'
         }`}
       >
         <nav className="bg-surface border-b border-border/30 px-6 py-4 flex flex-col gap-1">
           {navLinks.map(link => (
-            <button
+            <a
               key={link.href}
-              onClick={() => {
-                setMenuOpen(false);
-                scrollTo(link.href);
-              }}
-              className={`text-base font-medium py-3 px-3 rounded-lg text-left bg-transparent border-none cursor-pointer transition-colors ${
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className={`text-base font-medium py-2.5 px-3 rounded-lg transition-colors ${
                 activeSection === link.href.replace('#', '')
                   ? 'text-accent bg-accent/5'
                   : 'text-text hover:text-accent hover:bg-accent/5'
               }`}
             >
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
       </div>

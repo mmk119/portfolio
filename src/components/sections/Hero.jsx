@@ -1,15 +1,25 @@
 import { useEffect, useState } from 'react';
-import { personalInfo } from '../../data/portfolioData';
+import { experiences, personalInfo, projects } from '../../data/portfolioData';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Particles from '../Particles';
 
-const roles = ['Backend Software Engineer', 'REST API Developer', 'Security Minded', 'CS Graduate'];
+const roles = ['Backend Software Engineer', 'Full Stack Engineer', 'Software Engineer', 'AI Engineer', 'REST API Developer'];
+
+const stats = [
+  { num: projects.length, label: 'Projects' },
+  { num: experiences.filter(e => !e.current).length, label: 'Past Roles' },
+  { num: 'AUB', label: 'Scholar' },
+];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [deleting, setDeleting] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion) return;
+
     const current = roles[roleIndex];
     let timeout;
 
@@ -27,7 +37,7 @@ export default function Hero() {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayed, deleting, roleIndex]);
+  }, [displayed, deleting, roleIndex, reducedMotion]);
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-bg bg-grid pt-24">
@@ -95,7 +105,7 @@ export default function Hero() {
           <img
             src={import.meta.env.BASE_URL + "myphoto.jpeg"}
             alt="Mohammad Kassem"
-            className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover mx-auto border-3 border-surface shadow-lg ring-2 ring-accent/30"
+            className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover mx-auto border-[3px] border-surface shadow-lg ring-2 ring-accent/30"
           />
         </div>
 
@@ -113,41 +123,35 @@ export default function Hero() {
 
         {/* Typewriter */}
         <div className="h-10 flex items-center justify-center mb-6">
-          <span className="font-mono text-xl sm:text-2xl md:text-3xl text-blue">
-            {displayed}
+          <span className="sr-only">{roles.join(', ')}</span>
+          <span className="font-mono text-xl sm:text-2xl md:text-3xl text-blue" aria-hidden="true">
+            {reducedMotion ? roles[0] : displayed}
             <span className="animate-pulse text-accent">|</span>
           </span>
         </div>
 
         {/* Summary */}
-        <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 text-justify">
+        <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
           {personalInfo.summary}
         </p>
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-          <button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })} className="btn-primary">
-            View Projects
-          </button>
-          <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="btn-outline">Get in touch</button>
+          <a href="#projects" className="btn-primary">View Projects</a>
+          <a href="#contact" className="btn-outline">Get in touch</a>
           <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
             GitHub
           </a>
-          <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer" className="btn-outline group">
-            Resume
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
-          </a>
+          {personalInfo.resume && (
+            <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              Resume ↗
+            </a>
+          )}
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">
-          {[
-            { num: '8', label: 'Projects' },
-            { num: '5', label: 'Past Roles' },
-            { num: 'AUB', label: 'Scholar' },
-          ].map(stat => (
+          {stats.map(stat => (
             <div key={stat.label} className="text-center bg-surface border border-border/30 rounded-xl p-3 sm:p-4 shadow-sm">
               <div className="font-mono text-xl sm:text-2xl font-bold text-gradient">{stat.num}</div>
               <div className="text-xs text-muted uppercase tracking-widest mt-1">{stat.label}</div>

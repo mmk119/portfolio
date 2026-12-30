@@ -1,5 +1,5 @@
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { hireReasons } from '../../data/portfolioData';
+import { hireReasons, personalInfo } from '../../data/portfolioData';
 
 export default function HireMe() {
   const ref = useScrollReveal();
@@ -20,19 +20,19 @@ export default function HireMe() {
             <div key={i} className="card-3d p-5 group">
               <span className="text-xl mb-3 block">{reason.icon}</span>
               <h3 className="text-sm font-bold text-text mb-2 group-hover:text-accent transition-colors">{reason.title}</h3>
-              <p className="text-sm text-muted leading-relaxed text-justify">{reason.body}</p>
+              <p className="text-sm text-muted leading-relaxed">{reason.body}</p>
             </div>
           ))}
         </div>
 
         <div className="gradient-border rounded-xl p-6 md:p-8 text-center">
           <h3 className="text-xl md:text-2xl font-bold text-white mb-3">Think we'd work well together?</h3>
-          <p className="text-sm text-white/70 mb-5 max-w-lg mx-auto text-justify">
+          <p className="text-sm text-white/70 mb-5 max-w-lg mx-auto">
             I'm looking for backend and software engineering roles where I can keep learning and ship things that matter. Happy to chat.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="btn-primary">Let's connect</button>
-            <a href="https://github.com/mmk119" target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <a href="#contact" className="btn-primary">Let's connect</a>
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="btn-outline">
               See my work
             </a>
           </div>
