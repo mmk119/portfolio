@@ -19,7 +19,8 @@ A professional personal portfolio website built with React with my background, s
 - Scroll reveal animations
 - Interactive 3D card hover effects
 - Typewriter role animation in the hero section
-- Contact form (frontend only, opens email client)
+- Contact form that sends from the page (through Web3Forms, no backend)
+- Dark and light mode
 - Filterable technologies grid
 
 ## Project Structure
@@ -30,6 +31,7 @@ src/
 │   ├── Header.jsx
 │   ├── Footer.jsx
 │   ├── ProjectCard.jsx
+│   ├── ThemeToggle.jsx
 │   ├── Particles.jsx
 │   └── sections/
 │       ├── Hero.jsx
@@ -52,6 +54,8 @@ src/
 │   └── index.css
 ├── App.jsx
 └── main.jsx
+
+tests/          # one test file per component or section
 ```
 
 ## How to Run Locally
@@ -73,6 +77,14 @@ src/
    ```
 
 4. Open your browser and navigate to `http://localhost:5173/portfolio/`
+
+## Tests
+
+```bash
+npm test
+```
+
+The tests use Vitest and React Testing Library. They also run in GitHub Actions before every deploy, so a failing test stops the deploy.
 
 ## Build for Production
 

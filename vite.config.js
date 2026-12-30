@@ -5,4 +5,10 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/portfolio/',
+  test: {
+    environment: 'jsdom',
+    env: { BASE_URL: '/portfolio/' }, // same base as the live site
+    include: ['tests/**/*.test.{js,jsx}'],
+    setupFiles: './tests/setup.js',
+  },
 })
