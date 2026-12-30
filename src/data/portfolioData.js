@@ -122,9 +122,9 @@ export const projects = [
     description:
       "An internal app for The Digital Hub with UNRWA, where the program's staff follow each trainee from the first class to the first job: attendance, absence requests, hiring requests from partner companies, AI matching, placements and Excel exports, with five roles. I led a team of three, with Jeneen Mohamad Abou Laila and Abdalaziz Hussam Hweidi. I built the project setup, sign in with httpOnly cookies and refresh tokens, the access checks, staff and cohorts, search, the AI matching, the Excel exports and the director's overview. The part I care about most is what the AI never sees. Before any trainee data goes to OpenAI, the backend replaces each trainee with T1, T2 and removes names, emails, phones and links. Every answer is checked with Zod, and if the AI fails, our own rules score the list. The AI only suggests, the trainer decides. It has 24 tables, 69 API routes and 907 automated tests, and we built it in 7 daily sprints.",
     stack: ["TypeScript", "React", "Node.js", "Express", "PostgreSQL", "Docker", "Zod", "OpenAI API", "Vitest"],
-    github: null,
+    github: "https://github.com/mmk119/Digital-Hub-Platform",
     live: null,
-    codeNote: "Code available on request",
+    codeNote: null,
     featured: true,
   },
   {
@@ -181,7 +181,7 @@ export const projects = [
     github: "https://github.com/Zeinab2756/MoodakLyom",
     live: null,
     codeNote: null,
-    featured: true,
+    featured: false,
   },
   {
     id: 9,
@@ -207,9 +207,9 @@ export const projects = [
       "A padel court booking prototype with a multi step booking flow, court availability, and an analytics dashboard. It's front end only and the data is mocked. The part I like most is Coach, an embedded OpenAI assistant that books, cancels, and reschedules courts from plain language chat and stays in sync with the rest of the app.",
     stack: ["React", "Tailwind CSS", "OpenAI API", "Recharts", "Vite"],
     github: "https://github.com/mmk119/Rally",
-    live: "https://mmk119.github.io/Rally/",
+    live: null,
     codeNote: null,
-    featured: false,
+    featured: true,
   },
   {
     id: 3,
