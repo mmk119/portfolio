@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { projects } from '../../data/portfolioData';
 import ProjectCard from '../ProjectCard';
@@ -6,19 +6,26 @@ import ProjectCard from '../ProjectCard';
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
   const ref = useScrollReveal();
+  const sectionRef = useRef(null);
 
   const featured = projects.filter(p => p.featured);
   const rest = projects.filter(p => !p.featured);
   const visible = showAll ? projects : featured;
 
+  const showLess = () => {
+    setShowAll(false);
+    // back to the heading, so the list doesn't collapse out from under the reader
+    sectionRef.current?.scrollIntoView();
+  };
+
   return (
-    <section id="projects" className="bg-bg">
+    <section id="projects" ref={sectionRef} className="bg-bg">
       <div className="section-container">
         <div ref={ref} className="fade-up">
           <p className="section-label">Projects</p>
           <h2 className="section-title">Things I've built</h2>
           <p className="section-desc">
-            Side projects and coursework that I actually cared about. Most of these started because I wanted to solve something specific.
+            Team projects, side projects and coursework that I actually cared about. Most of these started because I wanted to solve something specific.
           </p>
         </div>
 
@@ -41,7 +48,7 @@ export default function Projects() {
 
         {showAll && (
           <div className="text-center">
-            <button onClick={() => setShowAll(false)} className="btn-outline">Show less</button>
+            <button onClick={showLess} className="btn-outline">Show less</button>
           </div>
         )}
       </div>

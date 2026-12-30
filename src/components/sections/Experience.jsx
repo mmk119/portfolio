@@ -1,6 +1,19 @@
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { experiences } from '../../data/portfolioData';
 
+// soft green glow for current roles, strongest on the first one
+const currentGlow = [
+  { borderColor: 'rgba(52,211,153,0.6)', boxShadow: '0 0 0 1px rgba(52,211,153,0.2), 0 0 24px rgba(52,211,153,0.22)' },
+  { borderColor: 'rgba(52,211,153,0.4)', boxShadow: '0 0 16px rgba(52,211,153,0.12)' },
+];
+const currentIds = experiences.filter(e => e.current).map(e => e.id);
+
+function glowFor(exp) {
+  const rank = currentIds.indexOf(exp.id);
+  if (rank === -1) return undefined;
+  return currentGlow[Math.min(rank, currentGlow.length - 1)];
+}
+
 export default function Experience() {
   const ref = useScrollReveal();
 
@@ -9,14 +22,14 @@ export default function Experience() {
       <div className="section-container">
         <div ref={ref} className="fade-up">
           <p className="section-label">Experience</p>
-          <h2 className="section-title">Where I've worked</h2>
+          <h2 className="section-title">Where I've worked and trained</h2>
           <p className="section-desc">
-            Not just coursework. These are real teams, real codebases, and real deadlines I've shipped under.
+            Internships, a training program, and teaching. Real teams, real codebases, and real deadlines.
           </p>
         </div>
 
         <div className="relative">
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 hidden md:block" style={{ background: 'linear-gradient(to bottom, #3b82f6, #6366f1, transparent)' }} />
+          <div className="absolute left-[13px] top-0 bottom-0 w-0.5 hidden md:block" style={{ background: 'linear-gradient(to bottom, #3b82f6, #6366f1, transparent)' }} />
 
           <div className="space-y-6">
             {experiences.map((exp) => (
@@ -26,11 +39,11 @@ export default function Experience() {
                     className={`w-3 h-3 rounded-full border-2 border-surface ${
                       exp.current ? 'bg-green' : 'bg-border'
                     }`}
-                    style={exp.current ? { boxShadow: '0 0 8px rgba(5,150,105,0.4)' } : {}}
+                    style={exp.current ? { boxShadow: '0 0 8px rgba(52,211,153,0.5)' } : {}}
                   />
                 </div>
 
-                <div className="card-3d p-5">
+                <div className="card-3d p-5" style={glowFor(exp)}>
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 mb-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">

@@ -4,14 +4,12 @@ export const personalInfo = {
   role: "Backend Software Engineer",
   tagline: "I build the APIs the product runs on, and I make them hold up.",
   summary:
-    "I'm a backend engineer and a CS graduate of AUB. I build REST APIs in Node.js, Express, TypeScript, and lately PHP and Laravel, secured with JWT and role-based access control, and I work in Python for data and ML. Recently that's meant an internal AI tools hub used by 20+ employees, an n8n workflow that cut two to three hours of triage a week, and a security review of a live platform serving 500+ users.",
+    "I'm a backend engineer and a CS graduate of AUB. I build REST APIs in Node.js, Express, TypeScript, and lately PHP and Laravel, secured with JWT and role based access control, and I work in Python for data and ML. In 2026 I reviewed the security of a live platform, rebuilt its authentication, and built the backend for an AI copilot. I'm now leading a team of three on a full stack platform.",
   location: "Lebanon",
   email: "mohammad15kassem@gmail.com",
-  phone: "+961 76 704 944",
   github: "https://github.com/mmk119",
   linkedin: "https://www.linkedin.com/in/mohammad---kassem/",
-  instagram: "https://www.instagram.com/mohamad_kassem55/",
-  resume: "https://drive.google.com/file/d/1jj_F3faEVs94RW-7l1mulP6mcdTs06uH/view?usp=sharing",
+  resume: null,
   availableForWork: true,
 };
 
@@ -25,8 +23,38 @@ export const education = {
 
 export const experiences = [
   {
+    id: 1,
+    role: "Software Engineer Trainee",
+    company: "The Digital Hub, UNRWA",
+    blurb: "Developer training program run by the UN agency for Palestine refugees.",
+    period: "Oct 2026 - Present",
+    location: "Siblin, Lebanon (Hybrid)",
+    current: true,
+    bullets: [
+      "Leading a team of three trainees on the Digital-Hub Platform, a PERN app that tracks trainee attendance, placements and hiring requests from companies.",
+      "Wrote the BRD, designed the ERD (24 tables), and built the auth API (JWT in httpOnly cookies, refresh, logout) and the sign in page.",
+      "In another team of three, designed a hospital management database in PostgreSQL and built its REST API in Express 5 and TypeScript.",
+    ],
+    stack: ["Node.js", "Express", "TypeScript", "PostgreSQL", "React", "Docker"],
+  },
+  {
+    id: 7,
+    role: "App Development Instructor",
+    company: "Beit Atfal Assomoud",
+    blurb: "The National Institution of Social Care and Vocational Training. Part of Al Jana's BRAVE / Nabd project, supported by UNICEF, Australian Aid and the Government of the Netherlands.",
+    period: "Nov 2026 - Present",
+    location: "Tyre, Lebanon (Onsite, part time)",
+    current: true,
+    bullets: [
+      "Teaching a 20 hour app development workshop in React Native to 20 young people aged 15 to 24.",
+      "Designed a 7 session curriculum on building cross platform mobile apps for Android and iOS.",
+      "Running hands on coding exercises where participants build and run their own apps.",
+    ],
+    stack: ["React Native"],
+  },
+  {
     id: 6,
-    role: "Software Engineer Intern, Product and R&D",
+    role: "Technology Generalist Intern, Product and R&D",
     company: "SiiRA Inc.",
     blurb: "HR technology startup connecting US companies with remote engineering talent.",
     period: "Jun - Aug 2026",
@@ -35,7 +63,7 @@ export const experiences = [
     bullets: [
       "Delivered three R&D projects in eight weeks: automation tooling, LLM agents, and an internal AI tools hub now used by 20+ employees.",
       "Built the backend for an AI copilot: 20+ REST endpoints that let users ask open questions across 250k+ candidate profiles and open roles, with answers analysed from the resumes themselves.",
-      "Built an n8n workflow that sorts every inbound email into four categories, drafts an AI-written reply, and logs 300+ records to a shared sheet, cutting two to three hours of triage a week.",
+      "Built an n8n workflow that sorts every inbound email into four categories, drafts a reply with AI, and logs 300+ records to a shared sheet, cutting two to three hours of triage a week.",
     ],
     stack: ["REST APIs", "LLM Agents", "n8n", "Automation"],
   },
@@ -53,20 +81,6 @@ export const experiences = [
       "Shipped and tested REST endpoints in TypeScript and Node.js while pulling legacy logic into modules.",
     ],
     stack: ["TypeScript", "Node.js", "PostgreSQL", "Supabase", "JWT"],
-  },
-  {
-    id: 1,
-    role: "Software Engineer Trainee",
-    company: "The Digital Hub, UNRWA",
-    blurb: "Developer training program run by the UN agency for Palestine refugees.",
-    period: "May - Jun 2026",
-    location: "Remote",
-    current: false,
-    bullets: [
-      "Delivered a working full stack app every week in Node.js/Express, Flask, and Django, each with REST APIs, authentication, and a database.",
-      "Worked on weekly sprints with a remote Agile team.",
-    ],
-    stack: ["Node.js", "Express", "Flask", "Django", "MongoDB", "MySQL"],
   },
   {
     id: 3,
@@ -100,6 +114,20 @@ export const experiences = [
 
 export const projects = [
   {
+    id: 10,
+    icon: "📋",
+    name: "Digital-Hub Platform",
+    period: "2026",
+    type: "Full Stack · Team Project",
+    description:
+      "An internal app for The Digital Hub with UNRWA, where the program's staff follow each trainee from the first class to the first job: attendance, absence requests, hiring requests from partner companies, AI matching, placements and Excel exports, with five roles. I led a team of three, with Jeneen Mohamad Abou Laila and Abdalaziz Hussam Hweidi. I built the project setup, sign in with httpOnly cookies and refresh tokens, the access checks, staff and cohorts, search, the AI matching, the Excel exports and the director's overview. The part I care about most is what the AI never sees. Before any trainee data goes to OpenAI, the backend replaces each trainee with T1, T2 and removes names, emails, phones and links. Every answer is checked with Zod, and if the AI fails, our own rules score the list. The AI only suggests, the trainer decides. It has 24 tables, 69 API routes and 907 automated tests, and we built it in 7 daily sprints.",
+    stack: ["TypeScript", "React", "Node.js", "Express", "PostgreSQL", "Docker", "Zod", "OpenAI API", "Vitest"],
+    github: null,
+    live: null,
+    codeNote: "Code available on request",
+    featured: true,
+  },
+  {
     id: 8,
     icon: "🎧",
     name: "Sho el Zbde",
@@ -110,6 +138,7 @@ export const projects = [
     stack: ["Laravel", "PHP", "SQLite", "Whisper API", "GPT-4o", "MCP", "PHPUnit"],
     github: "https://github.com/mmk119/Sho-el-zbde",
     live: null,
+    codeNote: null,
     featured: true,
   },
   {
@@ -119,10 +148,25 @@ export const projects = [
     period: "2026",
     type: "Full Stack · FYP",
     description:
-      "My final year project. People in my community were finding volunteer gigs through scattered WhatsApp groups and Facebook posts, so I built a proper platform where NGOs post opportunities, volunteers apply, and admins moderate. I built the REST API and the MongoDB schema behind it, with token-based authentication and role-based access control across all three user roles.",
-    stack: ["Node.js", "Express", "MongoDB", "React", "JWT", "RBAC"],
+      "My final year project, built by a team of three. People in my community were finding volunteer gigs through scattered WhatsApp groups and Facebook posts, so we built a proper platform where NGOs post opportunities, volunteers apply, and admins moderate. I worked mainly on the backend: 59 REST endpoints in Node.js and Express over MySQL, with email verification, password reset, and role based access for three roles. The schema grew through 9 MySQL migrations, the auth is tested with Jest and Supertest, and Helmet and rate limiting protect the API.",
+    stack: ["Node.js", "Express", "MySQL", "JavaScript", "JWT", "RBAC"],
     github: "https://github.com/mmk119/CivicConnect",
     live: null,
+    codeNote: null,
+    featured: true,
+  },
+  {
+    id: 11,
+    icon: "🩺",
+    name: "Hospital Management API",
+    period: "2026",
+    type: "Backend · Team Project",
+    description:
+      "A REST API for running a hospital, from patients and doctor schedules to prescriptions and admissions. We built it as a team of three at The Digital Hub, on 15 PostgreSQL tables with five roles, refresh token rotation and Zod validation on every request. I built the API core, the Patients and Appointments modules, and the Swagger docs, which cover 47 operations. It has 451 unit tests and 69 integration tests, and the database runs in Docker Compose.",
+    stack: ["Node.js", "Express", "TypeScript", "PostgreSQL", "Docker", "Zod"],
+    github: "https://github.com/mmk119/Backend-Project",
+    live: null,
+    codeNote: null,
     featured: true,
   },
   {
@@ -132,10 +176,11 @@ export const projects = [
     period: "2026",
     type: "AI Voice Journaling",
     description:
-      "A mood journal where you simply talk instead of typing. You open the app, say how you're feeling, and it transcribes and logs everything. I built the Python speech backend behind a native Android journaling client, wiring Vosk and Whisper in for transcription.",
+      "A mood journal where you simply talk instead of typing. You open the app, say how you're feeling, and it transcribes and logs everything. It was a team project, and my part was the Python speech backend behind the Android app, with Vosk and Whisper wired in for transcription.",
     stack: ["Python", "Vosk", "Whisper", "Kotlin", "Android"],
     github: "https://github.com/Zeinab2756/MoodakLyom",
     live: null,
+    codeNote: null,
     featured: true,
   },
   {
@@ -149,6 +194,7 @@ export const projects = [
     stack: ["Python", "Pandas", "Scikit-learn", "Matplotlib"],
     github: null,
     live: null,
+    codeNote: null,
     featured: true,
   },
   {
@@ -156,12 +202,13 @@ export const projects = [
     icon: "🎾",
     name: "Rally",
     period: "2026",
-    type: "AI-Powered Booking Platform",
+    type: "AI Booking Prototype",
     description:
-      "A padel court booking app with a multi-step booking flow, live availability, and an analytics dashboard. The part I like most is Coach, an embedded OpenAI assistant that books, cancels, and reschedules courts from plain-language chat and stays in sync with the rest of the app state.",
+      "A padel court booking prototype with a multi step booking flow, court availability, and an analytics dashboard. It's front end only and the data is mocked. The part I like most is Coach, an embedded OpenAI assistant that books, cancels, and reschedules courts from plain language chat and stays in sync with the rest of the app.",
     stack: ["React", "Tailwind CSS", "OpenAI API", "Recharts", "Vite"],
     github: "https://github.com/mmk119/Rally",
     live: "https://mmk119.github.io/Rally/",
+    codeNote: null,
     featured: false,
   },
   {
@@ -175,6 +222,7 @@ export const projects = [
     stack: ["Python", "U-Net", "CNN", "PyTorch"],
     github: null,
     live: null,
+    codeNote: null,
     featured: false,
   },
   {
@@ -188,6 +236,7 @@ export const projects = [
     stack: ["MySQL", "Database Design", "SQL"],
     github: null,
     live: null,
+    codeNote: null,
     featured: false,
   },
   {
@@ -201,6 +250,7 @@ export const projects = [
     stack: ["Python", "Jupyter", "NetworkX", "BioPython"],
     github: "https://github.com/mmk119/Bioinformatics",
     live: null,
+    codeNote: null,
     featured: false,
   },
   {
@@ -214,6 +264,7 @@ export const projects = [
     stack: ["C", "Algorithms", "AI"],
     github: "https://github.com/mmk119/BattleShip-Innovative-Coders",
     live: null,
+    codeNote: null,
     featured: false,
   },
 ];
@@ -233,7 +284,8 @@ export const technologies = [
   { name: "Django", category: "backend" },
   { name: "REST API Design", category: "backend" },
   { name: "JWT Auth", category: "backend" },
-  { name: "Role-Based Access", category: "backend" },
+  { name: "Role Based Access", category: "backend" },
+  { name: "Zod", category: "backend" },
   { name: "Background Jobs & Queues", category: "backend" },
   { name: "MongoDB", category: "database" },
   { name: "MySQL", category: "database" },
@@ -242,13 +294,19 @@ export const technologies = [
   { name: "Supabase", category: "database" },
   { name: "React", category: "frontend" },
   { name: "Tailwind CSS", category: "frontend" },
+  { name: "Vite", category: "frontend" },
+  { name: "React Router", category: "frontend" },
+  { name: "Recharts", category: "frontend" },
   { name: "HTML5", category: "frontend" },
   { name: "CSS3", category: "frontend" },
   { name: "Git", category: "tools" },
   { name: "GitHub", category: "tools" },
   { name: "Postman", category: "tools" },
   { name: "Jira", category: "tools" },
+  { name: "Docker", category: "tools" },
   { name: "CI/CD", category: "tools" },
+  { name: "GitHub Actions", category: "tools" },
+  { name: "Swagger", category: "tools" },
   { name: "n8n", category: "tools" },
   { name: "Trello", category: "tools" },
   { name: "Notion", category: "tools" },
@@ -262,6 +320,7 @@ export const technologies = [
   { name: "Scikit-learn", category: "ai" },
   { name: "Speech Processing", category: "ai" },
   { name: "Automated Testing (PHPUnit)", category: "practices" },
+  { name: "Automated Testing (Jest, Vitest)", category: "practices" },
   { name: "Agile / Scrum", category: "practices" },
   { name: "Workflow Automation", category: "practices" },
 ];
@@ -273,17 +332,17 @@ export const skillCategories = [
     color: "green",
     items: [
       "Build REST APIs in Node.js, Express, TypeScript, and Laravel",
-      "Secure them properly: JWT issuance and validation, login and recovery flows, role-based access control",
+      "Secure them properly: JWT issuance and validation, login and recovery flows, role based access control",
       "Design database schemas that don't fall apart at scale, across MongoDB, MySQL, Postgres, and SQLite",
       "Also comfortable in Flask and Django when the job calls for Python",
     ],
   },
   {
     label: "Security",
-    icon: import.meta.env.BASE_URL + "images/problem-solving.webp",
+    icon: "🔒",
     color: "purple",
     items: [
-      "Reviewed a live Postgres backend serving 500+ users and wrote up what I found",
+      "Reviewed the Postgres backend of a live product and wrote up what I found",
       "Read auth flows and access controls looking for the gap, not just the happy path",
       "Rank findings by real risk so a small team can actually act on the report",
       "Then do the rebuild, because a report nobody implements isn't worth much",
@@ -294,9 +353,9 @@ export const skillCategories = [
     icon: import.meta.env.BASE_URL + "images/brain.jfif",
     color: "accent",
     items: [
-      "Built the backend for an AI copilot answering open questions across 250k+ profiles",
-      "Shipped LLM agents and an internal AI tools hub that 20+ people use",
-      "Automated manual email triage with n8n, saving two to three hours a week",
+      "Built the backend for an AI copilot that answers open questions from resumes",
+      "Shipped LLM agents and an internal AI tools hub that people actually use",
+      "Automated email triage with n8n, from sorting to a drafted reply",
       "Wired Whisper and GPT-4o into real pipelines, and trained models from scratch before that",
     ],
   },
@@ -308,15 +367,15 @@ export const skillCategories = [
       "Build UIs in React with components, hooks, and the whole ecosystem",
       "Make things look good on every screen size, usually with Tailwind",
       "Know when to reach for state management and when to keep it simple",
-      "Wire real product flows like multi-step booking, live availability, and analytics dashboards",
+      "Wire real product flows like multi step booking, court availability, and analytics dashboards",
     ],
   },
   {
     label: "Testing & Reliability",
-    icon: import.meta.env.BASE_URL + "images/collaboration.jpg",
+    icon: "🧪",
     color: "blue",
     items: [
-      "Covered my last project with 192 tests, five of them driving the real ffmpeg binary rather than a fake",
+      "Write automated tests as I build, and run the real tool instead of a fake where it matters",
       "Write retry policies that tell rate limiting apart from actual failure",
       "Validate output that is structurally correct but semantically wrong",
       "Report per stage status and readable errors so a failure says what broke",
@@ -328,36 +387,57 @@ export const hireReasons = [
   {
     icon: "📦",
     title: "I ship, and it gets used",
-    body: "Three R&D projects in eight weeks at SiiRA, including an internal AI tools hub that 20+ employees use daily. I'm not interested in demos that die in a branch. I like the part where real people start depending on the thing.",
+    body: "At SiiRA I built an internal AI tools hub that the team went on to use. I'm not interested in demos that die in a branch. I like the part where real people start depending on the thing.",
   },
   {
     icon: "🔐",
     title: "I take security seriously",
-    body: "At Tawasoul I reviewed a live Postgres backend serving 500+ users, handed the founder a ranked fix list across auth flows and access controls, then rebuilt the authentication myself. I don't just make the feature work, I think about how it breaks.",
+    body: "At Tawasoul I reviewed a live Postgres backend, handed the founder a ranked fix list across auth flows and access controls, then rebuilt the authentication myself. I don't just make the feature work, I think about how it breaks.",
   },
   {
     icon: "🧱",
     title: "I build things that hold up",
-    body: "My last project is a four stage queued pipeline with a retry policy that tells the difference between rate limiting and real failure, every external service behind an interface, and 192 tests over it. Reliability isn't something I bolt on at the end.",
+    body: "Sho el Zbde is a four stage queued pipeline with a retry policy that tells the difference between rate limiting and real failure, every external service behind an interface, and automated tests over all of it. Reliability isn't something I bolt on at the end.",
   },
   {
     icon: "🤖",
     title: "I ship with AI, not around it",
-    body: "An AI copilot backend spanning 250k+ candidate profiles, LLM agents in internal tools, and an n8n workflow that saved hours a week. I've also trained models from scratch, so I know where these tools are genuinely useful and where they aren't.",
+    body: "An AI copilot backend, LLM agents in internal tools, and an n8n workflow that took email triage off people's hands. I've also trained models from scratch, so I know where these tools are genuinely useful and where they aren't.",
   },
   {
     icon: "⚡",
     title: "I learn fast under pressure",
-    body: "At The Digital Hub it was a working full stack app every single week, on real databases with real deadlines. When I need a new tool, I figure it out and ship with it.",
+    body: "My team built version 1.0.0 of the Digital-Hub Platform in 7 daily sprints, with a real database and real deadlines. When I need a new tool, I figure it out and ship with it.",
   },
   {
     icon: "🤝",
     title: "I communicate well",
-    body: "Two years of tutoring and working in small remote and hybrid teams means I know how to explain my thinking, ask the right questions, and not disappear into a hole for three days without updates.",
+    body: "Tutoring university students and working in small remote and hybrid teams means I know how to explain my thinking, ask the right questions, and not disappear into a hole for three days without updates.",
   },
 ];
 
 export const certifications = [
+  {
+    name: "Advanced Laravel",
+    category: "engineering",
+    issuer: "LinkedIn Learning",
+    year: "2026",
+    url: "https://www.linkedin.com/learning/certificates/9f0401af90aa860bbffac7c9fe9080d26296a3dd0b0ff4874e99960a37d50b54",
+  },
+  {
+    name: "PHP with MySQL Essential Training: 1 The Basics",
+    category: "engineering",
+    issuer: "LinkedIn Learning",
+    year: "2026",
+    url: "https://www.linkedin.com/learning/certificates/51c0cf4a54814338611a2a787be1e3f56761daa9356db138c4552ce1c02a88e7",
+  },
+  {
+    name: "Introduction to Model Context Protocol",
+    category: "ai",
+    issuer: "Claude Academy",
+    year: "2026",
+    url: "https://academy.claude.com/verify/817a559e422dbac1f603ef1f08191a68",
+  },
   {
     name: "N8N102 Integrations: APIs and Connected Workflows",
     category: "ai",
@@ -449,20 +529,6 @@ export const certifications = [
     year: null,
     url: null,
   },
-  {
-    name: "Presentation and Training Skills (TOT)",
-    category: "product",
-    issuer: "EdTech Syndicate, Lebanon",
-    year: null,
-    url: null,
-  },
-  {
-    name: "SEO Certification",
-    category: "product",
-    issuer: "USAID",
-    year: null,
-    url: null,
-  },
 ];
 
 export const activities = [
@@ -478,8 +544,8 @@ export const activities = [
   },
   {
     icon: "📚",
-    title: "Co-designer, SheREADs Initiative",
-    description: "Co-designed a bibliotherapy initiative supporting orphan girls in South Lebanon affected by conflict.",
+    title: "SheREADs Initiative",
+    description: "Helped design a bibliotherapy initiative supporting orphan girls in South Lebanon affected by conflict.",
   },
   {
     icon: "🤝",

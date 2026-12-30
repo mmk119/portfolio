@@ -41,7 +41,7 @@ export default function ProjectCard({ project }) {
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2.5">
           {/\.(png|webp|svg|jpg|jfif)$/.test(project.icon) ? (
-            <img src={project.icon} alt={project.name} className="w-7 h-7 rounded-md object-cover" />
+            <img src={project.icon} alt="" className="w-7 h-7 rounded-md object-cover" />
           ) : (
             <span className="text-xl">{project.icon}</span>
           )}
@@ -58,7 +58,7 @@ export default function ProjectCard({ project }) {
       <div className="flex-1">
         <p
           ref={descRef}
-          className={`text-sm text-muted leading-relaxed text-justify ${expanded ? '' : 'line-clamp-6'}`}
+          className={`text-sm text-muted leading-relaxed ${expanded ? '' : 'line-clamp-6'}`}
         >
           {project.description}
         </p>
@@ -78,7 +78,7 @@ export default function ProjectCard({ project }) {
         ))}
       </div>
 
-      {(project.github || project.live) && (
+      {(project.github || project.live || project.codeNote) && (
         <div className="flex items-center gap-3 pt-2.5 border-t border-border">
           {project.github && (
             <a
@@ -92,6 +92,9 @@ export default function ProjectCard({ project }) {
               </svg>
               Source
             </a>
+          )}
+          {project.codeNote && (
+            <span className="text-sm font-mono text-muted">{project.codeNote}</span>
           )}
           {project.live && (
             <a

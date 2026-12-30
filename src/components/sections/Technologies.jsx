@@ -38,7 +38,7 @@ export default function Technologies() {
           <p className="section-label">Technologies</p>
           <h2 className="section-title">What I work with</h2>
           <p className="section-desc">
-            The tools I actually use on a daily basis, not a wish list, but technologies I've shipped real code with.
+            Not a wish list. These are tools I've written real code with, at work, in training, or in my own projects.
           </p>
         </div>
 

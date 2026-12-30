@@ -45,7 +45,7 @@ export default function Certifications() {
           <p className="section-label">Certifications</p>
           <h2 className="section-title">What I've studied</h2>
           <p className="section-desc">
-            Courses and programs I've actually finished, newest first within each group. {verifiable} of
+            Courses and programs I've actually finished, grouped by theme. {verifiable} of
             them are verifiable, so click through if you want to check.
           </p>
         </div>

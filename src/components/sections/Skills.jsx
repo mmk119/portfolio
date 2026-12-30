@@ -68,7 +68,7 @@ export default function Skills() {
           <p className="section-label">Skills</p>
           <h2 className="section-title">How I actually work</h2>
           <p className="section-desc">
-            Beyond just knowing the syntax, here's what I'm like to work with on a team.
+            What I do in each area, and how I go about it.
           </p>
         </div>
 

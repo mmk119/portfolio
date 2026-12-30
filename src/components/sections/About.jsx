@@ -13,21 +13,24 @@ export default function About() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-10 items-start">
-          <div className="space-y-4 text-muted text-base leading-relaxed text-justify">
+          <div className="space-y-4 text-muted text-base leading-relaxed">
             <p>
               I studied CS at{' '}
-              <span className="text-accent font-semibold">AUB</span> on a full scholarship and graduated this year.
-              This summer I was a Software Engineer Intern in Product and R&amp;D at{' '}
-              <span className="text-text font-semibold">SiiRA Inc.</span>, where I shipped three projects in eight weeks,
-              including the backend for an AI copilot and an internal AI tools hub that 20+ employees now use.
-              Before that I was at{' '}
-              <span className="text-text font-semibold">Tawasoul</span> (backend and security) and{' '}
-              <span className="text-text font-semibold">The Digital Hub</span> (full-stack).
+              <span className="text-accent font-semibold">AUB</span> on a full scholarship and graduated in May 2026.
+              I'm now a trainee at{' '}
+              <span className="text-text font-semibold">The Digital Hub</span>, UNRWA's developer training program,
+              where I'm leading a team of three on a full stack platform.
+              I also teach React Native at{' '}
+              <span className="text-text font-semibold">Beit Atfal Assomoud</span>.
+              In summer 2026 I was a Technology Generalist Intern in Product and R&amp;D at{' '}
+              <span className="text-text font-semibold">SiiRA Inc.</span>, where I built the backend for an AI copilot
+              and an internal AI tools hub. I also worked on backend and security at{' '}
+              <span className="text-text font-semibold">Tawasoul</span>.
             </p>
             <p>
               I got into programming because I wanted to know how things work, not just use apps, but truly understand what's happening underneath.
               That curiosity points squarely at the backend now, at how an API is put together and where its auth quietly falls apart.
-              At Tawasoul I reviewed a live Postgres backend serving 500+ users, handed the founder a ranked fix list, and then rebuilt the authentication myself.
+              At Tawasoul I reviewed a live Postgres backend, handed the founder a ranked fix list, and then rebuilt the authentication myself.
             </p>
             <p>
               Outside of code, I helped create{' '}
