@@ -17,10 +17,10 @@ const categoryColors = {
   language: 'text-accent bg-accent/10 border-accent/20',
   frontend: 'text-blue bg-blue/10 border-blue/20',
   backend: 'text-green bg-green/10 border-green/20',
-  database: 'text-orange-300 bg-orange-300/10 border-orange-300/20',
-  tools: 'text-sky-300 bg-sky-300/10 border-sky-300/20',
-  ai: 'text-violet-300 bg-violet-300/10 border-violet-300/20',
-  practices: 'text-amber-300 bg-amber-300/10 border-amber-300/20',
+  database: 'text-orange-800 bg-orange-500/10 border-orange-500/30 dark:text-orange-300 dark:bg-orange-300/10 dark:border-orange-300/20',
+  tools: 'text-sky-800 bg-sky-500/10 border-sky-500/30 dark:text-sky-300 dark:bg-sky-300/10 dark:border-sky-300/20',
+  ai: 'text-violet-800 bg-violet-500/10 border-violet-500/30 dark:text-violet-300 dark:bg-violet-300/10 dark:border-violet-300/20',
+  practices: 'text-amber-800 bg-amber-500/10 border-amber-500/30 dark:text-amber-300 dark:bg-amber-300/10 dark:border-amber-300/20',
 };
 
 export default function Technologies() {

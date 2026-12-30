@@ -1,25 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // dark is the default, the header button switches data-theme on <html>
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
+      // the values live in src/styles/index.css, one set per theme
       colors: {
-        bg: '#0f172a',
-        'bg-deep': '#060b18',
-        surface: '#1e293b',
-        surface2: '#0c1425',
-        border: '#1e3a5f',
-        accent: '#60a5fa',
-        'accent-light': '#93c5fd',
-        blue: '#818cf8',
-        'blue-light': '#a5b4fc',
-        green: '#34d399',
-        muted: '#94a3b8',
-        text: '#ffffff',
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        'bg-deep': 'rgb(var(--bg-deep) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        surface2: 'rgb(var(--surface2) / <alpha-value>)',
+        border: 'rgb(var(--border) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        'accent-light': 'rgb(var(--accent-light) / <alpha-value>)',
+        blue: 'rgb(var(--blue) / <alpha-value>)',
+        'blue-light': 'rgb(var(--blue-light) / <alpha-value>)',
+        green: 'rgb(var(--green) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        text: 'rgb(var(--text) / <alpha-value>)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

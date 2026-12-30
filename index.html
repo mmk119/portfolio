@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" style="color-scheme: dark only">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
+    <!-- apply a saved light theme before the first paint, so the page doesn't flash dark -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f8fafc';
+        }
+      } catch { /* storage is blocked, stay on dark */ }
+    </script>
     <meta name="description" content="Mohammad Kassem. Backend software engineer and CS graduate of AUB. I build REST APIs in Node.js, Express, TypeScript and Laravel, secured with JWT and role based access control." />
     <title>Mohammad Kassem | Backend Software Engineer</title>
 

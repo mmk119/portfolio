@@ -95,5 +95,5 @@ export default function Particles() {
     };
   }, [reducedMotion]);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 z-0 w-full h-full" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="absolute inset-0 z-0 w-full h-full invert dark:invert-0" aria-hidden="true" />;
 }
